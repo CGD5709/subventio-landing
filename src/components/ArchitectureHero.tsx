@@ -104,12 +104,6 @@ export const ArchitectureHero: React.FC = () => {
           >
             Canalización CI/CD
           </button>
-          <button
-            onClick={() => scrollTo('recursos-tecnicos')}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#101114] hover:bg-[#18191e] text-neutral-300 hover:text-white border border-white/[0.08] hover:border-white/[0.15] cursor-pointer transition-colors"
-          >
-            Recursos & Repositorio
-          </button>
         </div>
 
       </div>

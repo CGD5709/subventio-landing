@@ -10,7 +10,6 @@ import { TechStack } from './components/TechStack';
 import { C4DiagramViewer } from './components/C4DiagramViewer';
 import { TechnicalChallenges } from './components/TechnicalChallenges';
 import { CicdPipeline } from './components/CicdPipeline';
-import { TechnicalResources } from './components/TechnicalResources';
 import { DemoCta } from './components/DemoCta';
 import { Footer } from './components/Footer';
 import { DemoModal } from './components/DemoModal';
@@ -28,13 +27,6 @@ export function App() {
 
   const handleExploreWorkflow = () => {
     const el = document.getElementById('funcionalidades');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleScrollToC4 = () => {
-    const el = document.getElementById('c4-diagrams');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -90,10 +82,7 @@ export function App() {
           {/* 2.6 Canalización CI/CD, Despliegue e Infraestructura Cloud */}
           <CicdPipeline />
 
-          {/* 2.7 Recursos, Especificación de API y Código Fuente */}
-          <TechnicalResources onScrollToC4={handleScrollToC4} />
-
-          {/* 2.8 Sección de Contacto Final en Tema Oscuro */}
+          {/* 2.7 Sección de Contacto Final en Tema Oscuro */}
           <DemoCta />
         </div>
       </main>

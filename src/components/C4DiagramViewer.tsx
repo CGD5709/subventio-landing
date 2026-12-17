@@ -2,9 +2,6 @@ import React, { useState } from 'react';
 import { 
   Maximize2, 
   X, 
-  Sun, 
-  Moon, 
-  ZoomIn, 
   Cpu, 
   Network
 } from 'lucide-react';
@@ -13,14 +10,11 @@ interface DiagramItem {
   id: string;
   level: string;
   title: string;
-  whiteSrc: string;
-  transparentSrc: string;
+  imageSrc: string;
   description: string;
-  keyPorts: string[];
 }
 
 export const C4DiagramViewer: React.FC = () => {
-  const [bgMode, setBgMode] = useState<'transparent' | 'white'>('transparent');
   const [selectedDiagramId, setSelectedDiagramId] = useState<string>('context');
   const [isFullscreenModalOpen, setIsFullscreenModalOpen] = useState<boolean>(false);
 
@@ -29,69 +23,54 @@ export const C4DiagramViewer: React.FC = () => {
       id: 'context',
       level: 'Nivel 1: Contexto',
       title: 'Diagrama de Contexto del Sistema',
-      whiteSrc: '/architecture/context-white.png',
-      transparentSrc: '/architecture/context-transparent.png',
-      description: 'Muestra la frontera del Gestor Documental Subventio y su interacción con los actores humanos (usuarios gestores) y los sistemas externos de origen (Notion API) y destino (Google Drive API & OAuth 2.0).',
-      keyPorts: ['Usuario Final (Empleado)', 'API de Notion (Origen)', 'API de Google Drive (Destino)', 'Google OAuth 2.0 Server']
+      imageSrc: '/architecture/context-white.png',
+      description: 'Muestra la frontera del Gestor Documental Subventio y su interacción con los actores humanos (usuarios gestores) y los sistemas externos de origen (Notion API) y destino (Google Drive API & OAuth 2.0).'
     },
     {
       id: 'containers',
       level: 'Nivel 2: Contenedores',
       title: 'Diagrama de Contenedores del Sistema',
-      whiteSrc: '/architecture/containers-white.png',
-      transparentSrc: '/architecture/containers-transparent.png',
-      description: 'Detalla los tres contenedores principales: Aplicación Frontend SPA (React/TypeScript), Backend API (Java 21/Spring Boot) y Base de Datos (PostgreSQL), así como sus conexiones JDBC, REST y protocolos de red.',
-      keyPorts: ['Frontend React SPA', 'Backend API Spring Boot', 'PostgreSQL Database', 'Boundary Hexagonal']
+      imageSrc: '/architecture/containers-white.png',
+      description: 'Detalla los tres contenedores principales: Aplicación Frontend SPA (React/TypeScript), Backend API (Java 21/Spring Boot) y Base de Datos (PostgreSQL), así como sus conexiones JDBC, REST y protocolos de red.'
     },
     {
       id: 'comp-generacion',
       level: 'Nivel 3: Componentes',
       title: 'Generación Asíncrona y Despliegue en Cloud',
-      whiteSrc: '/architecture/component-generacion-white.png',
-      transparentSrc: '/architecture/component-generacion-transparent.png',
-      description: 'Orquestación de la construcción física de carpetas y ficheros en segundo plano (@Async). Desacoplamiento mediante los puertos GestorCarpetas y GestorArchivos para garantizar tolerancia ante caídas HTTP y respuesta 202 Accepted inmediata.',
-      keyPorts: ['GeneradorEstructurasAsyncService', 'GestorCarpetas (Port)', 'GestorArchivos (Port)', 'Pool taskExecutor']
+      imageSrc: '/architecture/component-generacion-white.png',
+      description: 'Orquestación de la construcción física de carpetas y ficheros en segundo plano (@Async). Desacoplamiento mediante los puertos GestorCarpetas y GestorArchivos para garantizar tolerancia ante caídas HTTP y respuesta 202 Accepted inmediata.'
     },
     {
       id: 'comp-plantillas',
       level: 'Nivel 3: Componentes',
       title: 'Gestión y Validación de Plantillas',
-      whiteSrc: '/architecture/component-plantillas-white.png',
-      transparentSrc: '/architecture/component-plantillas-transparent.png',
-      description: 'Módulo responsable del diseño visual, validación de variables de interpolación y persistencia JSON de las plantillas de expedientes en PostgreSQL mediante Spring Data JPA.',
-      keyPorts: ['PlantillasService', 'PlantillaRepository', 'ValidadorVariables', 'GeneradorEstructurasController']
+      imageSrc: '/architecture/component-plantillas-white.png',
+      description: 'Módulo responsable del diseño visual, validación de variables de interpolación y persistencia JSON de las plantillas de expedientes en PostgreSQL mediante Spring Data JPA.'
     },
     {
       id: 'comp-presets',
       level: 'Nivel 3: Componentes',
       title: 'Presets y Motor de Sanitización de Nombres',
-      whiteSrc: '/architecture/component-presets-white.png',
-      transparentSrc: '/architecture/component-presets-transparent.png',
-      description: 'Motor secuencial de depuración normativa: eliminación de diacríticos, caracteres prohibidos en NTFS/POSIX, evasión de nombres reservados del kernel y truncamiento inteligente con hash MD5 anti-colisión.',
-      keyPorts: ['SanitizerService', 'PresetsRepository', 'HashAntiColision', 'ReglasSanitizacionDTO']
+      imageSrc: '/architecture/component-presets-white.png',
+      description: 'Motor secuencial de depuración normativa: eliminación de diacríticos, caracteres prohibidos en NTFS/POSIX, evasión de nombres reservados del kernel y truncamiento inteligente con hash MD5 anti-colisión.'
     },
     {
       id: 'comp-seguridad',
       level: 'Nivel 3: Componentes',
       title: 'Seguridad, Autenticación y Control de Accesos',
-      whiteSrc: '/architecture/component-seguridad-white.png',
-      transparentSrc: '/architecture/component-seguridad-transparent.png',
-      description: 'Filtro interceptor stateless JwtAuthenticationFilter, servicio de validación de tokens JJWT, encriptación BCrypt y resolución granular de fuentes según permisos y roles de usuario.',
-      keyPorts: ['JwtAuthenticationFilter', 'JwtService', 'SecurityConfig', 'PermisosService']
+      imageSrc: '/architecture/component-seguridad-white.png',
+      description: 'Filtro interceptor stateless JwtAuthenticationFilter, servicio de validación de tokens JJWT, encriptación BCrypt y resolución granular de fuentes según permisos y roles de usuario.'
     },
     {
       id: 'comp-sincronizacion',
       level: 'Nivel 3: Componentes',
       title: 'Sincronización con el Origen de Datos (Notion)',
-      whiteSrc: '/architecture/component-sincronizacion-white.png',
-      transparentSrc: '/architecture/component-sincronizacion-transparent.png',
-      description: 'Consumo diferencial del árbol relacional de Notion mediante el puerto ConectorFuentes y el adaptador NotionAdapter (RestTemplate con paginación cursor-based). Reconciliación en tabla notion_nodes.',
-      keyPorts: ['ConectorFuentes (Port)', 'NotionAdapter', 'NotionSyncService', 'NotionNodeRepository']
+      imageSrc: '/architecture/component-sincronizacion-white.png',
+      description: 'Consumo diferencial del árbol relacional de Notion mediante el puerto ConectorFuentes y el adaptador NotionAdapter (RestTemplate con paginación cursor-based). Reconciliación en tabla notion_nodes.'
     }
   ];
 
   const currentDiagram = diagrams.find(d => d.id === selectedDiagramId) || diagrams[0];
-  const activeImageSrc = bgMode === 'white' ? currentDiagram.whiteSrc : currentDiagram.transparentSrc;
 
   return (
     <section id="c4-diagrams" className="py-20 lg:py-28 bg-[#08090a] text-white border-b border-white/[0.08]">
@@ -192,42 +171,15 @@ export const C4DiagramViewer: React.FC = () => {
               </p>
             </div>
 
-            {/* View Mode Controls: Background Toggle & Zoom */}
+            {/* View Mode Controls: Fullscreen Zoom */}
             <div className="flex items-center gap-2">
-              <div className="flex items-center bg-[#0d0d0d] p-1 rounded-xl border border-white/[0.08] text-xs font-semibold">
-                <button
-                  onClick={() => setBgMode('transparent')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                    bgMode === 'transparent' 
-                      ? 'bg-white text-black shadow-2xs font-bold' 
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                  title="Ver con fondo transparente técnico"
-                >
-                  <Moon className="w-3.5 h-3.5" />
-                  <span>Fondo Transparente</span>
-                </button>
-                <button
-                  onClick={() => setBgMode('white')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                    bgMode === 'white' 
-                      ? 'bg-white text-black shadow-2xs font-bold' 
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                  title="Ver con fondo blanco de alto contraste"
-                >
-                  <Sun className="w-3.5 h-3.5" />
-                  <span>Fondo Blanco</span>
-                </button>
-              </div>
-
               <button
                 onClick={() => setIsFullscreenModalOpen(true)}
                 className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#141414] hover:bg-[#1a1a1a] text-neutral-200 text-xs font-semibold border border-white/[0.1] transition-colors cursor-pointer"
                 title="Ampliar diagrama en pantalla completa"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Pantalla Completa</span>
+                <span>Pantalla Completa</span>
               </button>
             </div>
           </div>
@@ -256,37 +208,14 @@ export const C4DiagramViewer: React.FC = () => {
 
           {/* Diagram Display Canvas */}
           <div 
-            className={`p-6 sm:p-10 flex items-center justify-center min-h-[460px] max-h-[640px] overflow-auto transition-colors duration-300 relative ${
-              bgMode === 'white' 
-                ? 'bg-white' 
-                : 'bg-[#0c0d10] bg-grid-pattern'
-            }`}
+            className="p-6 sm:p-10 flex items-center justify-center min-h-[460px] max-h-[640px] overflow-auto relative bg-white"
           >
             <img 
-              src={activeImageSrc} 
+              src={currentDiagram.imageSrc} 
               alt={currentDiagram.title}
               className="max-h-[560px] w-auto object-contain rounded-lg transition-transform hover:scale-[1.01]"
               loading="lazy"
             />
-          </div>
-
-          {/* Diagram Component Footer Legend */}
-          <div className="p-4 bg-[#0c0d10] border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-neutral-400 font-mono">Componentes clave:</span>
-              {currentDiagram.keyPorts.map((k, i) => (
-                <span key={i} className="px-2 py-0.5 rounded bg-[#121212] text-neutral-300 border border-white/[0.08] font-mono text-[11px]">
-                  {k}
-                </span>
-              ))}
-            </div>
-            <button
-              onClick={() => setIsFullscreenModalOpen(true)}
-              className="text-[#18e299] hover:underline font-medium flex items-center gap-1 cursor-pointer"
-            >
-              <ZoomIn className="w-3.5 h-3.5" />
-              <span>Ver en alta resolución</span>
-            </button>
           </div>
 
         </div>
@@ -302,20 +231,6 @@ export const C4DiagramViewer: React.FC = () => {
               <h3 className="text-lg font-bold text-white inline">{currentDiagram.title}</h3>
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex items-center bg-[#0d0d0d] p-1 rounded-xl border border-white/[0.08] text-xs">
-                <button
-                  onClick={() => setBgMode('transparent')}
-                  className={`px-2.5 py-1 rounded-lg ${bgMode === 'transparent' ? 'bg-white text-black font-bold' : 'text-neutral-400'}`}
-                >
-                  Transparente
-                </button>
-                <button
-                  onClick={() => setBgMode('white')}
-                  className={`px-2.5 py-1 rounded-lg ${bgMode === 'white' ? 'bg-white text-black font-bold' : 'text-neutral-400'}`}
-                >
-                  Fondo Blanco
-                </button>
-              </div>
               <button
                 onClick={() => setIsFullscreenModalOpen(false)}
                 className="p-2 rounded-xl bg-[#141414] hover:bg-[#202020] text-neutral-200 cursor-pointer"
@@ -326,9 +241,9 @@ export const C4DiagramViewer: React.FC = () => {
             </div>
           </div>
 
-          <div className={`flex-1 flex items-center justify-center p-4 overflow-auto rounded-2xl ${bgMode === 'white' ? 'bg-white' : 'bg-[#0c0d10]'}`}>
+          <div className="flex-1 flex items-center justify-center p-4 overflow-auto rounded-2xl bg-white">
             <img 
-              src={activeImageSrc} 
+              src={currentDiagram.imageSrc} 
               alt={currentDiagram.title} 
               className="max-h-[85vh] max-w-full object-contain"
             />
